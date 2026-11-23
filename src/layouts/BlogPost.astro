@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, date, tags } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<article class="article-page page-width">
+		<header class="article-header">
+			<a class="back-link" href="/blog/">← All writing</a>
+			<p class="post-date"><FormattedDate date={date} /></p>
+			<h1>{title}</h1>
+			<p class="article-lede">{description}</p>
+			{tags.length > 0 && (
+				<ul class="tag-list" aria-label="Topics">
+					{tags.map((tag) => <li>{tag.replaceAll('-', ' ')}</li>)}
+				</ul>
+			)}
+		</header>
+		<div class="prose">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>

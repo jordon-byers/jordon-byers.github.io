@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION } from '../../consts';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Blog" description={`Notes on software, cloud, and building things. ${SITE_DESCRIPTION}`}>
+	<section class="page-intro page-width">
+		<p class="eyebrow">Writing & notes</p>
+		<h1>Ideas from the workbench.</h1>
+		<p class="intro-summary">Field notes on software, cloud platforms, and the things I’m learning by building.</p>
+	</section>
+	<section class="post-list page-width" aria-label="Blog posts">
+		{posts.map((post) => (
+			<article class="post-card">
+				<a class="post-card-link" href={`/blog/${post.id}/`}>
+					<div>
+						<p class="post-date"><FormattedDate date={post.data.date} /></p>
+						<h2>{post.data.title}</h2>
+						<p class="post-summary">{post.data.description}</p>
+						{post.data.tags.length > 0 && (
+							<ul class="tag-list" aria-label="Topics">
+								{post.data.tags.map((tag) => <li>{tag.replaceAll('-', ' ')}</li>)}
+							</ul>
+						)}
+					</div>
+					<span class="post-arrow" aria-hidden="true">↗</span>
+				</a>
+			</article>
+		))}
+	</section>
+</BaseLayout>

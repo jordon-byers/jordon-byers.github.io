@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { PROJECTS, SITE_DESCRIPTION } from '../consts';
+---
+
+<BaseLayout title="Projects" description={`Selected software projects by Jordon Byers. ${SITE_DESCRIPTION}`}>
+	<section class="page-intro page-width">
+		<p class="eyebrow">Selected work</p>
+		<h1>Projects built around real-world workflows.</h1>
+		<p class="intro-summary">
+			A couple of explorations in healthcare software, data interoperability, and cloud development.
+		</p>
+	</section>
+	<section class="project-grid page-width projects-grid" aria-label="Projects">
+		{PROJECTS.map((project) => <ProjectCard project={project} />)}
+	</section>
+</BaseLayout>
