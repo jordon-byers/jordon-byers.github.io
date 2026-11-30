@@ -585,6 +585,11 @@ h3 {
 	color: inherit;
 }
 
+.prose img {
+	max-width: 100%;
+	height: auto;
+}
+
 .site-footer {
 	border-top: 1px solid var(--line);
 }

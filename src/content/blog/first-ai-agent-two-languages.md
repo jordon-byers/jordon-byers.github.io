@@ -176,7 +176,3 @@ The shell variable decides where the agent lives, and the line in `agent.py` dec
 - **Environment variables belong to a process, not to your machine.** Knowing which process reads which value is a core skill in cloud work.
 - **Read the docs and the error messages closely.** The answer was on Google's page the whole time, one tab over from where I was looking. The error message even named the exact location it was calling. Both clues were there. I just wasn't looking carefully enough yet.
 - **When you're stuck, step back and look at the bigger goal.** The Java detour wasn't giving up on the Python lab. It's where I found the clue that fixed it.
-
-## Next
-
-Next in the GEAR course is deploying a multi-agent workflow: an intake agent, three fact-checkers running in parallel and a quality loop that keeps refining the content until it passes a score threshold. After that I want to add tracing so I can see what an agent is actually doing in production.

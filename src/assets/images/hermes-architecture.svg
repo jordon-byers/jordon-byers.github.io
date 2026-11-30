@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Personal agent architecture</title>
+  <desc id="desc">Telegram connects to a Hermes Agent running on a GCP Compute Engine VM, which calls the Google Gemini API for LLM inference.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A4A4A"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 20px; font-weight: 700; fill: #1F2328; }
+    .sub { font-size: 14px; fill: #444C56; }
+    .edge { font-size: 12px; fill: #57606A; }
+    .zone { font-size: 13px; font-weight: 700; fill: #2E7D4F; }
+  </style>
+
+  <!-- Background so the diagram reads on light and dark themes -->
+  <rect x="0" y="0" width="640" height="460" rx="16" fill="#FFFFFF"/>
+
+  <!-- Telegram -->
+  <rect x="140" y="24" width="360" height="76" rx="12" fill="#EAF2FE" stroke="#3B6FD8" stroke-width="2"/>
+  <text class="title" x="320" y="56" text-anchor="middle">Telegram</text>
+  <text class="sub" x="320" y="82" text-anchor="middle">Personal interface</text>
+
+  <!-- GCP Compute Engine zone -->
+  <rect x="100" y="150" width="440" height="160" rx="14" fill="#F3F8F4" stroke="#2E8B57" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="zone" x="118" y="172">GCP Compute Engine</text>
+  <text class="zone" x="522" y="172" text-anchor="end">e2-small VM</text>
+
+  <!-- Hermes Agent -->
+  <rect x="140" y="196" width="360" height="88" rx="12" fill="#FFFFFF" stroke="#2E8B57" stroke-width="2"/>
+  <text class="title" x="320" y="232" text-anchor="middle">Hermes Agent</text>
+  <text class="sub" x="320" y="258" text-anchor="middle">Agent runtime · tools · persistent memory</text>
+
+  <!-- Telegram <-> Hermes (drawn after the zone so it sits on top) -->
+  <line x1="320" y1="106" x2="320" y2="190" stroke="#4A4A4A" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="edge" x="332" y="132">Telegram Bot API</text>
+
+  <!-- Hermes <-> Gemini -->
+  <line x1="320" y1="290" x2="320" y2="354" stroke="#4A4A4A" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="edge" x="332" y="336">HTTPS (OpenAI-compatible endpoint)</text>
+
+  <!-- Gemini -->
+  <rect x="140" y="360" width="360" height="76" rx="12" fill="#FEF3E6" stroke="#D9822B" stroke-width="2"/>
+  <text class="title" x="320" y="392" text-anchor="middle">Google Gemini API</text>
+  <text class="sub" x="320" y="418" text-anchor="middle">LLM inference · gemini-3.8-flash</text>
+</svg>
