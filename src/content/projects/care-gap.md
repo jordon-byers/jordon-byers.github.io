@@ -4,9 +4,9 @@ media:
   - image: ../../assets/images/care-gap-flow.svg
     alt: "Data flow in three steps. The ingestion service saves patient files to a FHIR store, which copies them to BigQuery. Gap analysis runs SQL in BigQuery and saves results to PostgreSQL. The API and dashboard read from PostgreSQL."
     caption: How patient data becomes a list of care gaps
-  - image: ../../assets/images/careGap.png
+  - image: ../../assets/images/careGapNew.png
     alt: Care gap dashboard with open and closed counts for three measures above a filterable table of patients
-    caption: "The dashboard, using synthetic patients. See the known limitations for why two measures show no closed gaps."
+    caption: The dashboard after the fix, using synthetic patients
 ---
 
 ## The problem
@@ -33,6 +33,22 @@ Each measure defines who is included and what closes the gap. These are simplifi
 | Diabetes: HbA1c testing | People with diabetes aged 18 to 75 | An HbA1c result in the last 12 months |
 | Colorectal cancer screening | Adults aged 45 to 75 | A colonoscopy in the last 10 years, or a stool test in the last year |
 
+## Tracing a wrong number
+
+The dashboard showed that nobody had completed a breast or colorectal cancer screening. HbA1c testing looked normal, which pointed to those two measures rather than the whole pipeline.
+
+- **Cause:** FHIR can record a procedure with a single date or with a start and end time. The queries only read the single date, but the synthetic data uses start and end times, so every mammogram and colonoscopy was missed.
+- **Fix:** Both queries now use the start time when there is no single date. An automated test checks that they read both formats.
+- **Result:** After a re-run, the number of patients in each measure stayed the same, and only the two affected measures changed.
+
+| Measure | Patients | Closed before | Closed after |
+| --- | --- | --- | --- |
+| Breast cancer screening | 18 | 0 | 2 |
+| Diabetes: HbA1c testing | 8 | 7 | 7 |
+| Colorectal cancer screening | 45 | 0 | 23 |
+
+I worked through this with Claude, which helped find the cause and wrote the code change.
+
 ## Decisions and tradeoffs
 
 - **Three data stores, each with one job.** The FHIR store holds the clinical records, BigQuery answers questions across all patients, and PostgreSQL serves the dashboard quickly. That means more parts to run, but each job uses a tool suited to it.
@@ -41,6 +57,5 @@ Each measure defines who is included and what closes the gap. These are simplifi
 
 ## Known limitations
 
-- **Two measures probably miss completed screenings.** Breast and colorectal screening show no closed gaps. Their queries look for a single procedure date, but the synthetic data usually records a start and end time instead. HbA1c isn't affected because it uses lab results.
 - **The breast cancer screening age range is out of date.** The query uses 50 to 74, but the HEDIS range now starts at 40.
 - **The measures are simplified.** They don't include the official exclusions or code lists.
