@@ -578,6 +578,11 @@ h3 {
 	background: var(--ink);
 }
 
+/* Use the video's own shape once it loads, so there are no bars around it. */
+.project-media video {
+	aspect-ratio: auto 16 / 9;
+}
+
 .project-media figcaption {
 	margin-top: 8px;
 	color: var(--muted);
