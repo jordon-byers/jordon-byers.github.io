@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import type { PROJECTS } from '../consts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	project: (typeof PROJECTS)[number];
+	details?: CollectionEntry<'projects'>['data'];
+}
+
+const { project, details } = Astro.props;
+const { stack = [], media = [], liveUrl } = details ?? {};
+const [lead, ...gallery] = media;
+---
+
+<BaseLayout title={project.title} description={project.description}>
+	<article class="project-page page-width">
+		<header class="project-header">
+			<a class="back-link" href="/projects/">← All projects</a>
+			<p class="eyebrow">{project.category}</p>
+			<h1>{project.title}</h1>
+			<p class="hero-copy">{project.description}</p>
+			<p class="project-links">
+				{liveUrl && (
+					<a class="project-link" href={liveUrl} target="_blank" rel="noreferrer">
+						Live demo <span aria-hidden="true">↗</span>
+					</a>
+				)}
+				<a class="project-link" href={project.url} target="_blank" rel="noreferrer">
+					View repository <span aria-hidden="true">↗</span>
+				</a>
+			</p>
+			{stack.length > 0 && (
+				<ul class="tag-list project-stack" aria-label="Tech stack">
+					{stack.map((tech) => <li>{tech}</li>)}
+				</ul>
+			)}
+		</header>
+		{lead && <ProjectMedia media={[lead]} label="Project preview" lead />}
+		{details && (
+			<div class="prose project-prose">
+				<slot />
+			</div>
+		)}
+		{gallery.length > 0 && <ProjectMedia media={gallery} label="More screenshots and demos" />}
+	</article>
+</BaseLayout>

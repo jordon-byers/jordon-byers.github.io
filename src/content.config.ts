@@ -12,4 +12,28 @@ const blog = defineCollection({
 	}),
 });
 
-export const collections = { blog };
+// Extra detail for the projects listed in consts.ts, matched by file name to `slug`.
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/[^_]*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			stack: z.array(z.string()).default([]),
+			liveUrl: z.url().optional(),
+			media: z
+				.array(
+					z.union([
+						z.object({ image: image(), alt: z.string(), caption: z.string().optional() }),
+						z.object({
+							video: z.string(),
+							title: z.string(),
+							poster: image().optional(),
+							caption: z.string().optional(),
+						}),
+						z.object({ youtube: z.string(), title: z.string(), caption: z.string().optional() }),
+					]),
+				)
+				.default([]),
+		}),
+});
+
+export const collections = { blog, projects };

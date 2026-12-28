@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import { PROJECTS } from '../../consts';
+import ProjectPage from '../../layouts/ProjectPage.astro';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('projects');
+	const orphan = entries.find((entry) => !PROJECTS.some((project) => project.slug === entry.id));
+	if (orphan) {
+		throw new Error(`src/content/projects/${orphan.id} doesn't match the slug of any project in consts.ts`);
+	}
+	return PROJECTS.map((project) => ({
+		params: { slug: project.slug },
+		props: { project, entry: entries.find((entry) => entry.id === project.slug) },
+	}));
+}
+
+const { project, entry } = Astro.props;
+const Content = entry && (await render(entry)).Content;
+---
+
+<ProjectPage project={project} details={entry?.data}>
+	{Content && <Content />}
+</ProjectPage>

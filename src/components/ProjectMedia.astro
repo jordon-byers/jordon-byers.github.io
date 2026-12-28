@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+	media: CollectionEntry<'projects'>['data']['media'];
+	label: string;
+	lead?: boolean;
+}
+
+const { media, label, lead = false } = Astro.props;
+
+// Matches global.css: with an odd number of items, the first one spans the full width.
+const sizes = (index: number) =>
+	index === 0 && media.length % 2 === 1
+		? '(max-width: 1440px) 92vw, 1296px'
+		: '(max-width: 860px) 92vw, 636px';
+---
+
+<section class="project-media" aria-label={label}>
+	{media.map((item, index) => (
+		<figure>
+			{'image' in item && (
+				<Image
+					src={item.image}
+					alt={item.alt}
+					widths={[480, 800, 1300, 1800]}
+					sizes={sizes(index)}
+					loading={lead ? 'eager' : 'lazy'}
+				/>
+			)}
+			{'video' in item && (
+				<video src={item.video} poster={item.poster?.src} aria-label={item.title} controls playsinline preload="metadata" />
+			)}
+			{'youtube' in item && (
+				<iframe
+					src={`https://www.youtube-nocookie.com/embed/${item.youtube}`}
+					title={item.title}
+					loading="lazy"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allow="encrypted-media; picture-in-picture; fullscreen"
+					allowfullscreen
+				/>
+			)}
+			{item.caption && <figcaption>{item.caption}</figcaption>}
+		</figure>
+	))}
+</section>

@@ -9,12 +9,12 @@ const { project } = Astro.props;
 ---
 
 <article class="project-card">
-	<h3>{project.title}</h3>
+	<h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
 	<p class="project-description">{project.description}</p>
 	<div class="project-meta">
 		<p class="project-category">{project.category}</p>
-		<a class="project-link" href={project.url} target="_blank" rel="noreferrer">
-			View repository <span aria-hidden="true">↗</span>
+		<a class="project-link" href={`/projects/${project.slug}/`} aria-label={`View project: ${project.title}`}>
+			View project <span aria-hidden="true">→</span>
 		</a>
 	</div>
 </article>
