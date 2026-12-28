@@ -29,7 +29,7 @@ export const PROJECTS = [
 		slug: 'collaborative-value-exchange',
 		category: 'Collaboration · React · TypeScript',
 		description:
-			'The React and Mantine front end for a collaborative value exchange platform, with role-based approvals, milestone tracking, and token budgets, backed by a .NET 8 Web API.',
+			'A platform for running shared projects, with role-based approvals, milestone tracking, and token budgets. Built with React and Mantine, backed by a .NET 8 Web API.',
 		url: 'https://github.com/jordon-byers/CVxMantineUI',
 	},
 	{
