@@ -25,8 +25,8 @@ export const PROJECTS = [
 		url: 'https://github.com/jordon-byers/fhir-care-gap-pipeline',
 	},
 	{
-		title: 'CVx Mantine',
-		slug: 'cvx-mantine',
+		title: 'Collaborative Value Exchange',
+		slug: 'collaborative-value-exchange',
 		category: 'Collaboration · React · TypeScript',
 		description:
 			'The React and Mantine front end for a collaborative value exchange platform, with role-based approvals, milestone tracking, and token budgets, backed by a .NET 8 Web API.',
