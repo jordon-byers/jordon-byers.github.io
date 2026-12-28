@@ -6,53 +6,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { PROJECTS, SITE_DESCRIPTION } from '../consts';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const latestPost = posts[0];
+const latestPosts = posts.slice(0, 3);
 ---
 
 <BaseLayout title="Home" description={SITE_DESCRIPTION}>
 	<section class="hero page-width">
-		<p class="eyebrow"><span class="status-dot"></span> Full-stack software developer</p>
-		<h1>Building thoughtful software for <span>complex workflows.</span></h1>
-		<p class="hero-copy">
-			I’m Jordon, a developer working across .NET, React, and SQL Server. I’m interested in
-			healthcare technology, cloud platforms, and the practical details that make software useful.
-		</p>
-		<div class="hero-actions">
-			<a class="button button-primary" href="/projects/">Explore projects <span aria-hidden="true">↗</span></a>
-			<a class="text-link" href="/about/">A little about me <span aria-hidden="true">→</span></a>
-		</div>
-		<div class="hero-note">
-			<span class="hero-note-index">01 / 04</span>
-			<p>Curious by default.<br />Practical by design.</p>
+		<h1>From wiring buildings <br />to wiring <span>cloud systems.</span></h1>
+		<div class="split">
+			<p class="eyebrow">Software, cloud and agents</p>
+			<p class="hero-copy">
+				I turn business rules into clear requirements, test the edge cases, and trace problems to their cause.
+			</p>
 		</div>
 	</section>
 
 	<section class="section page-width" aria-labelledby="selected-work">
-		<div class="section-heading">
-			<div>
-				<p class="eyebrow">Selected work</p>
-				<h2 id="selected-work">Projects in progress</h2>
-			</div>
-			<a class="text-link" href="/projects/">All projects <span aria-hidden="true">→</span></a>
-		</div>
+		<h2 class="section-label" id="selected-work">Selected work</h2>
 		<div class="project-grid">
 			{PROJECTS.map((project) => <ProjectCard project={project} />)}
 		</div>
 	</section>
 
-	{latestPost && (
-		<section class="latest-note">
-			<div class="page-width latest-note-inner">
-				<div>
-					<p class="eyebrow">From the notebook</p>
-					<h2>{latestPost.data.title}</h2>
-					<p>{latestPost.data.description}</p>
-				</div>
-				<a class="button button-outline" href={`/blog/${latestPost.id}/`}>
-					Read the post <span aria-hidden="true">↗</span>
-				</a>
-				<p class="latest-date"><FormattedDate date={latestPost.data.date} /></p>
-			</div>
-		</section>
-	)}
+	<section class="section page-width split" aria-labelledby="writing">
+		<h2 class="section-label" id="writing">Writing</h2>
+		<ul class="latest-posts">
+			{latestPosts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+					<p><FormattedDate date={post.data.date} /></p>
+				</li>
+			))}
+		</ul>
+	</section>
 </BaseLayout>
