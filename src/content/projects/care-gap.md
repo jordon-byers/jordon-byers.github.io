@@ -1,5 +1,6 @@
 ---
 stack: [Java 21, Spring Boot, FHIR R4, Google Cloud Healthcare API, BigQuery, Cloud Run, PostgreSQL, Terraform, Angular]
+liveUrl: https://care-gap-dashboard-689499108791.us-central1.run.app/
 media:
   - image: ../../assets/images/care-gap-flow.svg
     alt: "Data flow in three steps. The ingestion service saves patient files to a FHIR store, which copies them to BigQuery. Gap analysis runs SQL in BigQuery and saves results to PostgreSQL. The API and dashboard read from PostgreSQL."
@@ -21,7 +22,7 @@ I directed Claude Code to build this project, and it wrote most of the code. My 
 
 - **Moved the database off the public internet.** I designed a private network in Terraform and moved the database and the services that use it onto it.
 - **Worked through deployment problems with Claude.** One missing Google Cloud setting stopped two services from starting. In another case, the dashboard had two valid web addresses, but the API only accepted one.
-- **Traced the data from end to end.** I wrote about what I found in [my first 48 hours with an AI coach](/blog/hermes-coach-first-48-hours/).
+- **Traced the data from end to end.** I followed care gap results from the analysis back into the FHIR store and on to BigQuery.
 
 ## Turning a measure into a rule
 
