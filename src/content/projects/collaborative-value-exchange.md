@@ -2,12 +2,15 @@
 stack: [React 19, TypeScript, Mantine, React Router, Vite, .NET 8 Web API, Entity Framework Core, SQL Server]
 liveUrl: https://c-vx-mantine-ui-knwx.vercel.app/
 media:
-  - image: ../../assets/images/cvx2.png
+  - image: ../../assets/images/cvx2.jpeg
     alt: Milestones table for a project, listing each milestone's assignee, acceptance, approval status and token payout
     caption: Project milestones, with assignee, approval status and token payout
-  - image: ../../assets/images/cvx1.png
+  - image: ../../assets/images/cvx1.jpeg
     alt: Searchable directory of collaboratives, each shown as a card with a logo and short description
     caption: Collaborative directory
+  - image: ../../assets/images/cvx3.jpeg
+    alt: Profile page for a collaborative, showing its description, status, location, skills and experience
+    caption: Collaborative profile
 ---
 
 ## The problem
