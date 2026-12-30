@@ -1,5 +1,6 @@
 ---
 stack: [ASP.NET Core MVC, .NET 6, Entity Framework Core, SQL Server, Bootstrap, jQuery]
+liveUrl: https://bikeestore.jordonbyers.com/
 media:
   - image: ../../assets/images/bikeEstore3.png
     alt: Aeroad CFR AXS product page with price, description, color and frame size options
@@ -17,6 +18,8 @@ media:
 
 This is a learning project with a catalog modeled on Canyon's road, gravel and mountain bikes. It isn't affiliated with Canyon, and payments are simulated.
 
+The live demo is shared between visitors, so please don't enter real personal or payment details.
+
 ## Features
 
 - Browse bikes by category and family, with images for each color
@@ -33,3 +36,7 @@ This is a learning project with a catalog modeled on Canyon's road, gravel and m
 - **Stock isn't updated:** placing an order doesn't reduce inventory.
 - **Fixed charges:** shipping is always $99 and tax is always 6%.
 - **No automated tests.**
+
+## What I'd do differently
+
+The shared cart is the first thing I'd fix. I registered the cart and checkout services as singletons, so one instance serves every visitor. If I were building this again, I'd make those services scoped to each request and keep each shopper's cart and order in their session or the database.
