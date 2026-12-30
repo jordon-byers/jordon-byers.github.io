@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROJECTS, SITE_DESCRIPTION } from '../consts';
+import { PROJECTS, SHOW_BLOG, SITE_DESCRIPTION } from '../consts';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const latestPosts = posts.slice(0, 3);
@@ -11,9 +11,10 @@ const latestPosts = posts.slice(0, 3);
 
 <BaseLayout title="Home" description={SITE_DESCRIPTION}>
 	<section class="hero page-width">
-		<h1>From wiring buildings <br />to wiring <span>cloud systems.</span></h1>
+		<h1>Building resilient full-stack systems for healthcare</h1>
 		<div class="split">
-			<p class="eyebrow">Software, cloud and agents</p>
+			<p class="eyebrow">ASP.NET Core • React • Azure<br>
+				SQL Server • HL7 FHIR</p>
 			<p class="hero-copy">
 				I turn business rules into clear requirements, test the edge cases, and trace problems to their cause.
 			</p>
@@ -27,15 +28,19 @@ const latestPosts = posts.slice(0, 3);
 		</div>
 	</section>
 
-	<section class="section page-width split" aria-labelledby="writing">
-		<h2 class="section-label" id="writing">Writing</h2>
-		<ul class="latest-posts">
-			{latestPosts.map((post) => (
-				<li>
-					<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-					<p><FormattedDate date={post.data.date} /></p>
-				</li>
-			))}
-		</ul>
-	</section>
+	{
+		SHOW_BLOG && (
+			<section class="section page-width split" aria-labelledby="writing">
+				<h2 class="section-label" id="writing">Writing</h2>
+				<ul class="latest-posts">
+					{latestPosts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							<p><FormattedDate date={post.data.date} /></p>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
 </BaseLayout>
