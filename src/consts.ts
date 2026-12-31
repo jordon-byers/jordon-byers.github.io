@@ -17,7 +17,7 @@ export const PROJECTS = [
 		slug: 'prior-auth',
 		category: 'Healthcare · .NET · React',
 		description:
-			'A full-stack prior authorization portal modeling the workflow between prescriber offices and payers, built with .NET Minimal API, React, Azure, and FHIR R5.',
+			'A full-stack prior authorization portal modeling the workflow between prescriber offices and payers, built with .NET Minimal API, React and Azure, with a data model informed by FHIR.',
 		url: 'https://github.com/jordon-byers/prior-auth-portal',
 	},
 	{
