@@ -19,9 +19,20 @@ media:
 
 ## The problem
 
-Before some treatments are covered, a prescriber has to show the payer that the patient meets certain criteria. Those criteria depend on both the treatment and the diagnosis: Humira for rheumatoid arthritis calls for different evidence than Humira for Crohn's disease. The prescriber needs to know what to provide, and if the answer is no, why.
+Prior authorization means getting a health plan's approval before it will cover a treatment. Plans use it to control costs and check that care is appropriate. For the people on the other side, it often means paperwork, phone calls and waiting. Doctors and their staff lose time they could spend on patients, and patients can wait for care their doctor has already decided they need.
 
-This is a demo that models that workflow. All patients and practitioners are fictional.
+Part of the trouble is that the rules are hard to see. They depend on both the treatment and the diagnosis: Humira for rheumatoid arthritis calls for different evidence than Humira for Crohn's disease. A prescriber may not know what's required until a request is denied, and the denial may not clearly say what was missing.
+
+Software can't settle whether a treatment should need approval. It can show the requirements up front, decide clear cases quickly and explain every denial. This demo models that workflow. All patients and practitioners are fictional.
+
+## Why it matters now
+
+A federal rule, [CMS-0057-F](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f), is pushing health plans in the same direction. It covers Medicare Advantage, Medicaid, CHIP and plans on the federal exchange:
+
+- **Since January 2026:** plans must give a specific reason for each denial. Decisions are due within 72 hours for urgent requests and 7 calendar days for standard ones, although federal exchange plans are exempt from those deadlines.
+- **Starting in 2027:** plans must offer a Prior Authorization API built on FHIR, the healthcare data standard. CMS recommends the Da Vinci guides for building it.
+
+That rule doesn't cover drugs, which are what this demo uses as examples. In April 2026, CMS [proposed extending electronic prior authorization to drugs](https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule).
 
 ## How it works
 
