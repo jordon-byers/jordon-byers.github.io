@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="Helvetica, Arial, sans-serif" fill="#111111">
+	<defs>
+		<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111111"/></marker>
+	</defs>
+	<rect width="1200" height="480" fill="#ffffff"/>
+	<g font-size="28" font-weight="700">
+		<text x="30" y="52">1. Load</text>
+		<text x="450" y="52">2. Analyze</text>
+		<text x="870" y="52">3. Show</text>
+	</g>
+	<g fill="#ffffff" stroke="#111111" stroke-width="2">
+		<rect x="30" y="80" width="300" height="120"/>
+		<rect x="450" y="80" width="300" height="120"/>
+		<rect x="870" y="80" width="300" height="120"/>
+	</g>
+	<g fill="#eaeae5" stroke="#111111" stroke-width="2">
+		<rect x="30" y="320" width="300" height="120"/>
+		<rect x="450" y="320" width="300" height="120"/>
+		<rect x="870" y="320" width="300" height="120"/>
+	</g>
+	<g text-anchor="middle" font-size="26" font-weight="700">
+		<text x="180" y="134">Ingestion service</text>
+		<text x="600" y="134">Gap analysis</text>
+		<text x="1020" y="134">API and dashboard</text>
+		<text x="180" y="374">FHIR store</text>
+		<text x="600" y="374">BigQuery</text>
+		<text x="1020" y="374">PostgreSQL</text>
+	</g>
+	<g text-anchor="middle" font-size="21" fill="#555555">
+		<text x="180" y="168">Checks patient files</text>
+		<text x="600" y="168">Finds open and closed gaps</text>
+		<text x="1020" y="168">Shows who needs care</text>
+		<text x="180" y="408">Clinical records</text>
+		<text x="600" y="408">Queries across patients</text>
+		<text x="1020" y="408">Care gap results</text>
+	</g>
+	<g fill="none" stroke="#111111" stroke-width="2.5">
+		<path d="M180 200V318" marker-end="url(#a)"/>
+		<path d="M330 380H448" marker-end="url(#a)"/>
+		<path d="M600 202V318" marker-start="url(#a)" marker-end="url(#a)"/>
+		<path d="M750 140H810V380H868" marker-end="url(#a)"/>
+		<path d="M1020 320V202" marker-end="url(#a)"/>
+	</g>
+	<g font-size="21" fill="#555555">
+		<text x="196" y="267">saves</text>
+		<text x="389" y="366" text-anchor="middle">copies</text>
+		<text x="616" y="267">runs SQL</text>
+		<text x="826" y="267">saves</text>
+		<text x="1036" y="267">reads</text>
+	</g>
+</svg>
