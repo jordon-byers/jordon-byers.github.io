@@ -13,9 +13,13 @@ media:
 
 ## The problem
 
-Before a health plan covers some treatments, the prescriber has to get its approval. The rules depend on both the treatment and the diagnosis, and they're hard to see. A prescriber may not learn what's required until a request is denied, and the denial may not say what was missing.
+My doctor prescribed me a medication that has been generic for more than ten years and costs about $30 a month. At the pharmacy, I was told it couldn't be filled until prior authorization was complete. So I became the middleman. I had to get a message back to my doctor asking her to complete it, and only then could I pick up my medication.
 
-This demo shows the requirements up front, decides clear cases quickly and explains every denial. Regulation is heading the same way: [CMS-0057-F](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) requires many plans to give specific denial reasons and, from 2027, a prior authorization API. It doesn't cover drugs, but CMS has [proposed adding them](https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule). All patients and practitioners here are fictional.
+Mine was a simple case. In the [American Medical Association's latest survey](https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians), each doctor and their staff spend an average of 13 hours a week on these requests, and 79% of doctors say patients abandon treatment because of them. Many denials don't hold up, either. In Medicare Advantage, [only 11.5% of denials were appealed in 2024, but 80.7% of those appeals succeeded at least in part](https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/).
+
+Part of the problem is that information arrives too late. The rules depend on both the treatment and the diagnosis, and they're hard to see. A prescriber may not learn what's required until a request is denied, and the denial may not say what was missing. That's the part this demo takes on.
+
+It shows the requirements up front, decides clear cases quickly and explains every denial. Regulation is heading the same way: [CMS-0057-F](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) requires many plans to give specific denial reasons and, from 2027, a prior authorization API. It doesn't cover drugs, but CMS has [proposed adding them](https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule). All patients and practitioners here are fictional.
 
 ![Prescriber dashboard with a denied Ozempic request expanded to list each unmet requirement](../../assets/images/priorAuth6.png)
 
