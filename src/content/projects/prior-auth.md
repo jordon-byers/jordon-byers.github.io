@@ -110,10 +110,13 @@ The job isn't finished. A few secrets remain, including the Service Bus connecti
 
 ### The code that was never deployed
 
+This was the first project where I built a CI/CD pipeline. GitHub Actions ran the tests against a real SQL Server, then updated the database and deployed the API.
+
 I added a setting that sends some treatments to a reviewer. It worked on my machine, but in Azure the new values never reached the database. I spent about nine hours over three days looking for a bug in SQL Server and Entity Framework.
 
 - **Cause:** An Azure Function loads the rules, and my pipeline deployed the API and database changes but not the Function. Azure was still running old code.
 - **Fix:** I added the Function to the pipeline and removed the changes I'd made while chasing the wrong cause.
+- **Lesson:** A successful run only proves the parts the pipeline covers.
 
 Five days later, every Wegovy request was going to review, even ones that should have been denied. I wrote the tests in the table above before I found the reason: an old copy of the Function was still running on my machine. Both times, the code I was reading wasn't the code that was running.
 

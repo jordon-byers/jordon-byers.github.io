@@ -1,5 +1,5 @@
 ---
-stack: [Java 21, Spring Boot, FHIR R4, Google Cloud Healthcare API, BigQuery, Cloud Run, PostgreSQL, Terraform, Angular]
+stack: [Java 21, Spring Boot, FHIR R4, Google Cloud Healthcare API, BigQuery, Cloud Run, PostgreSQL, Terraform, GitHub Actions, Angular]
 liveUrl: https://care-gap-dashboard-689499108791.us-central1.run.app/
 media:
   - image: ../../assets/images/care-gap-flow.svg
@@ -12,7 +12,11 @@ media:
 
 ## The problem
 
-A care gap is recommended care that a patient hasn't received, such as an overdue cancer screening. Finding one means combining records from different places and applying a precise rule: who should have the service, what counts as having it, and how recently.
+A care gap is recommended care that a patient hasn't received, such as an overdue cancer screening. For the patient, it can mean a serious illness found too late. For health plans and providers, it also affects what they get paid.
+
+In Medicare Advantage, cancer screening rates count toward a plan's star rating, and plans with four or more stars qualify for higher payments. That bonus program was projected to cost Medicare [at least $13.4 billion in 2026](https://www.kff.org/medicare/medicare-will-spend-more-than-13-billion-on-the-medicare-advantage-quality-bonus-program-in-2026/). Plans often share that pressure with providers through [value-based contracts](https://www.ama-assn.org/system/files/2019-04/medicare-advantage-value-based-contracts.pdf), which can tie part of a provider's pay to quality targets.
+
+So a list of care gaps has to be right. It tells a care team who to call, and it's also how plans and providers are judged. Building one means combining records from different places and applying a precise rule: who should have the service, what counts as having it, and how recently.
 
 This project does that with synthetic patients. It contains no real health data.
 
@@ -50,10 +54,34 @@ The dashboard showed that nobody had completed a breast or colorectal cancer scr
 
 I worked through this with Claude, which helped find the cause and wrote the code change.
 
+## Key takeaways
+
+### One database isn't always enough
+
+Until this project, I'd only ever used SQL Server. This one has three data stores, each built for a different kind of work:
+
+| Data store | What it's good at | Its job here |
+| --- | --- | --- |
+| FHIR store | Keeping each clinical record accurate and up to date | The source of truth for patient records |
+| BigQuery, a data warehouse | Scanning and combining very large numbers of records | Finding care gaps across all patients |
+| PostgreSQL | Answering small, specific requests quickly | Serving the dashboard |
+
+The principle is to keep population-wide queries off the system that holds live clinical records, and to keep a dashboard from waiting on a data warehouse. One database could handle the small set of synthetic patients here. With millions of health plan members, each kind of work would get in the way of the others.
+
+### Infrastructure as code
+
+Terraform was new to me on this project. It describes almost everything running on Google Cloud: about 50 resources, from the FHIR store to the permissions each service gets. Claude wrote the first version, and I added the private network.
+
+[Prior Auth](/projects/prior-auth/) is a useful contrast. Its Azure resources were set up by hand, and once they were deleted to save money, there was no quick way to bring them back. Here, the setup lives in files that can be reviewed, and Terraform shows what will change before anything is applied.
+
+Terraform and the CI/CD pipeline have separate jobs:
+
+- **Terraform sets up the environment.** GitHub Actions checks that the files are valid on every pull request, but applying a change is a manual step.
+- **GitHub Actions ships the code.** It runs the tests on every pull request. Merging to the main branch redeploys only the services that changed, using short-lived credentials instead of stored keys.
+
 ## Decisions and tradeoffs
 
-- **Three data stores, each with one job.** The FHIR store holds the clinical records, BigQuery answers questions across all patients, and PostgreSQL serves the dashboard quickly. That means more parts to run, but each job uses a tool suited to it.
-- **Safe to run twice.** Cloud messages can arrive more than once, so repeated work updates the same record instead of creating a duplicate.
+- **Safe to run twice.** Cloud messages can arrive more than once, so processing is idempotent: an upsert updates the existing record instead of creating a duplicate.
 - **PostgreSQL costs money even when idle.** The other services can scale down to zero, but the dashboard needs filtering and totals that a relational database handles well.
 
 ## Known limitations
