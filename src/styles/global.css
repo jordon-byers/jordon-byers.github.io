@@ -145,6 +145,7 @@ h3 {
 	margin-bottom: 32px;
 	font-size: clamp(2.5rem, 7.2vw, 6.5rem);
 	line-height: 0.95;
+	text-wrap: balance;
 }
 
 .hero h1 span {
