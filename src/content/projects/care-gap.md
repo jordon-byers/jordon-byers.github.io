@@ -81,7 +81,7 @@ Terraform and the CI/CD pipeline have separate jobs:
 
 ## Decisions and tradeoffs
 
-- **Safe to run twice.** Cloud messages can arrive more than once, so repeated work updates the same record instead of creating a duplicate.
+- **Safe to run twice.** Cloud messages can arrive more than once, so processing is idempotent: an upsert updates the existing record instead of creating a duplicate.
 - **PostgreSQL costs money even when idle.** The other services can scale down to zero, but the dashboard needs filtering and totals that a relational database handles well.
 
 ## Known limitations
