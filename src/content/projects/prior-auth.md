@@ -13,9 +13,13 @@ media:
 
 ## The problem
 
-Before a health plan covers some treatments, the prescriber has to get its approval. The rules depend on both the treatment and the diagnosis, and they're hard to see. A prescriber may not learn what's required until a request is denied, and the denial may not say what was missing.
+My doctor prescribed me a medication that has been generic for more than ten years and costs about $30 a month. At the pharmacy, I was told it couldn't be filled until prior authorization was complete. So I became the middleman. I had to get a message back to my doctor asking her to complete it, and only then could I pick up my medication.
 
-This demo shows the requirements up front, decides clear cases quickly and explains every denial. Regulation is heading the same way: [CMS-0057-F](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) requires many plans to give specific denial reasons and, from 2027, a prior authorization API. It doesn't cover drugs, but CMS has [proposed adding them](https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule). All patients and practitioners here are fictional.
+Mine was a simple case. In the [American Medical Association's latest survey](https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians), each doctor and their staff spend an average of 13 hours a week on these requests, and 79% of doctors say patients abandon treatment because of them. Many denials don't hold up, either. In Medicare Advantage, [only 11.5% of denials were appealed in 2024, but 80.7% of those appeals succeeded at least in part](https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/).
+
+Part of the problem is that information arrives too late. The rules depend on both the treatment and the diagnosis, and they're hard to see. A prescriber may not learn what's required until a request is denied, and the denial may not say what was missing. That's the part this demo takes on.
+
+It shows the requirements up front, decides clear cases quickly and explains every denial. Regulation is heading the same way: [CMS-0057-F](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) requires many plans to give specific denial reasons and, from 2027, a prior authorization API. It doesn't cover drugs, but CMS has [proposed adding them](https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule). All patients and practitioners here are fictional.
 
 ![Prescriber dashboard with a denied Ozempic request expanded to list each unmet requirement](../../assets/images/priorAuth6.png)
 
@@ -96,7 +100,9 @@ The standard fix is a transactional outbox: save the message in the same transac
 
 ### Identities instead of passwords, where possible
 
-The API signs in to Azure SQL with a managed identity, and GitHub Actions deploys the backend with short-lived OIDC tokens, so neither relies on a stored password. The tradeoff was a slower first connection, which led to the second problem below.
+In an [earlier project](/projects/collaborative-value-exchange/), my app ran its own accounts, so it had to handle everyone's passwords. That can work for a single app. Here, Microsoft Entra ID handles sign-in. My app never sees a password, and the API checks each person's role from their token.
+
+Moving to the cloud taught me that services need identities too. The API signs in to Azure SQL with a managed identity, and GitHub Actions deploys the backend with short-lived OIDC tokens, so neither relies on a stored password. The tradeoff was a slower first connection, which led to the second problem below.
 
 The job isn't finished. A few secrets remain, including the Service Bus connection string and the front-end deployment token.
 
@@ -115,7 +121,7 @@ Five days later, every Wegovy request was going to review, even ones that should
 
 After the app sat idle, the first request often returned an error, then everything worked a minute or two later. This took more than a week of evenings and weekends, because two delays looked like one bug.
 
-- **Cause:** A newly started app can wait a while for its first identity token. The database also pauses when idle, and it dropped connections while waking up.
+- **Cause:** A newly started app can wait a while for its first identity token. I'd also chosen a low-cost database tier that pauses when idle, and it dropped connections while waking up.
 - **Why the standard fix didn't work:** Entity Framework decides what to retry by SQL error number. This failure was a network reset underneath the SQL error, so it was never retried.
 - **Fix:** I wrote a [retry strategy](https://github.com/jordon-byers/prior-auth-portal/blob/main/PriorAuth.Data/TransientLoginRetryStrategy.cs) that looks inside the error for a dropped connection. The API also wakes the database at startup.
 
