@@ -115,7 +115,7 @@ Five days later, every Wegovy request was going to review, even ones that should
 
 After the app sat idle, the first request often returned an error, then everything worked a minute or two later. This took more than a week of evenings and weekends, because two delays looked like one bug.
 
-- **Cause:** A newly started app can wait a while for its first identity token. The database also pauses when idle, and it dropped connections while waking up.
+- **Cause:** A newly started app can wait a while for its first identity token. I'd also chosen a low-cost database tier that pauses when idle, and it dropped connections while waking up.
 - **Why the standard fix didn't work:** Entity Framework decides what to retry by SQL error number. This failure was a network reset underneath the SQL error, so it was never retried.
 - **Fix:** I wrote a [retry strategy](https://github.com/jordon-byers/prior-auth-portal/blob/main/PriorAuth.Data/TransientLoginRetryStrategy.cs) that looks inside the error for a dropped connection. The API also wakes the database at startup.
 
