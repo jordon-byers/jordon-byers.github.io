@@ -52,9 +52,9 @@ I worked through this with Claude, which helped find the cause and wrote the cod
 
 ## Infrastructure as code
 
-I hadn't heard of Terraform before this project. Almost everything the project uses on Google Cloud is described in it: about 50 resources, from the FHIR store to the permissions each service gets. Claude wrote the first version, and I added the private network.
+Terraform was new to me on this project. It describes almost everything running on Google Cloud: about 50 resources, from the FHIR store to the permissions each service gets. Claude wrote the first version, and I added the private network.
 
-I understood why it matters by comparing it with [Prior Auth](/projects/prior-auth/). I set up that project's Azure resources by hand, and after I deleted them to save money, there was no quick way to bring them back. Here, the setup is in files I can review, and Terraform shows me what will change before I apply it.
+[Prior Auth](/projects/prior-auth/) is a useful contrast. Its Azure resources were set up by hand, and once they were deleted to save money, there was no quick way to bring them back. Here, the setup lives in files that can be reviewed, and Terraform shows what will change before anything is applied.
 
 Terraform and the CI/CD pipeline have separate jobs:
 
