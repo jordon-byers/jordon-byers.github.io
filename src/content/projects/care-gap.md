@@ -1,5 +1,5 @@
 ---
-stack: [Java 21, Spring Boot, FHIR R4, Google Cloud Healthcare API, BigQuery, Cloud Run, PostgreSQL, Terraform, Angular]
+stack: [Java 21, Spring Boot, FHIR R4, Google Cloud Healthcare API, BigQuery, Cloud Run, PostgreSQL, Terraform, GitHub Actions, Angular]
 liveUrl: https://care-gap-dashboard-689499108791.us-central1.run.app/
 media:
   - image: ../../assets/images/care-gap-flow.svg
@@ -49,6 +49,17 @@ The dashboard showed that nobody had completed a breast or colorectal cancer scr
 | Colorectal cancer screening | 45 | 0 | 23 |
 
 I worked through this with Claude, which helped find the cause and wrote the code change.
+
+## Infrastructure as code
+
+I hadn't heard of Terraform before this project. Almost everything the project uses on Google Cloud is described in it: about 50 resources, from the FHIR store to the permissions each service gets. Claude wrote the first version, and I added the private network.
+
+I understood why it matters by comparing it with [Prior Auth](/projects/prior-auth/). I set up that project's Azure resources by hand, and after I deleted them to save money, there was no quick way to bring them back. Here, the setup is in files I can review, and Terraform shows me what will change before I apply it.
+
+Terraform and the CI/CD pipeline have separate jobs:
+
+- **Terraform sets up the environment.** GitHub Actions checks that the files are valid on every pull request, but applying a change is a manual step.
+- **GitHub Actions ships the code.** It runs the tests on every pull request. Merging to the main branch redeploys only the services that changed, using short-lived credentials instead of stored keys.
 
 ## Decisions and tradeoffs
 
