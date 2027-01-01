@@ -12,7 +12,11 @@ media:
 
 ## The problem
 
-A care gap is recommended care that a patient hasn't received, such as an overdue cancer screening. Finding one means combining records from different places and applying a precise rule: who should have the service, what counts as having it, and how recently.
+A care gap is recommended care that a patient hasn't received, such as an overdue cancer screening. For the patient, it can mean a serious illness found too late. For health plans and providers, it also affects what they get paid.
+
+In Medicare Advantage, cancer screening rates count toward a plan's star rating, and plans with four or more stars qualify for higher payments. That bonus program was projected to cost Medicare [at least $13.4 billion in 2026](https://www.kff.org/medicare/medicare-will-spend-more-than-13-billion-on-the-medicare-advantage-quality-bonus-program-in-2026/). Plans often share that pressure with providers through [value-based contracts](https://www.ama-assn.org/system/files/2019-04/medicare-advantage-value-based-contracts.pdf), which can tie part of a provider's pay to quality targets.
+
+So a list of care gaps has to be right. It tells a care team who to call, and it's also how plans and providers are judged. Building one means combining records from different places and applying a precise rule: who should have the service, what counts as having it, and how recently.
 
 This project does that with synthetic patients. It contains no real health data.
 
