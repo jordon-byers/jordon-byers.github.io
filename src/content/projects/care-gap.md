@@ -54,7 +54,21 @@ The dashboard showed that nobody had completed a breast or colorectal cancer scr
 
 I worked through this with Claude, which helped find the cause and wrote the code change.
 
-## Infrastructure as code
+## Key takeaways
+
+### One database isn't always enough
+
+Until this project, I'd only ever used SQL Server. This one has three data stores, each built for a different kind of work:
+
+| Data store | What it's good at | Its job here |
+| --- | --- | --- |
+| FHIR store | Keeping each clinical record accurate and up to date | The source of truth for patient records |
+| BigQuery, a data warehouse | Scanning and combining very large numbers of records | Finding care gaps across all patients |
+| PostgreSQL | Answering small, specific requests quickly | Serving the dashboard |
+
+The principle is to keep population-wide queries off the system that holds live clinical records, and to keep a dashboard from waiting on a data warehouse. One database could handle the small set of synthetic patients here. With millions of health plan members, each kind of work would get in the way of the others.
+
+### Infrastructure as code
 
 Terraform was new to me on this project. It describes almost everything running on Google Cloud: about 50 resources, from the FHIR store to the permissions each service gets. Claude wrote the first version, and I added the private network.
 
@@ -67,7 +81,6 @@ Terraform and the CI/CD pipeline have separate jobs:
 
 ## Decisions and tradeoffs
 
-- **Three data stores, each with one job.** The FHIR store holds the clinical records, BigQuery answers questions across all patients, and PostgreSQL serves the dashboard quickly. That means more parts to run, but each job uses a tool suited to it.
 - **Safe to run twice.** Cloud messages can arrive more than once, so repeated work updates the same record instead of creating a duplicate.
 - **PostgreSQL costs money even when idle.** The other services can scale down to zero, but the dashboard needs filtering and totals that a relational database handles well.
 
