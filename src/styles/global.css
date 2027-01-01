@@ -262,6 +262,15 @@ h3 {
 	font-size: clamp(3rem, 6.5vw, 5.5rem);
 }
 
+/* Each sentence starts on its own line. */
+.page-intro h1.two-part {
+	max-width: none;
+}
+
+.two-part span {
+	display: block;
+}
+
 .intro-summary {
 	max-width: 650px;
 	margin-bottom: 0;
