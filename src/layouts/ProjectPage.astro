@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { project, details } = Astro.props;
-const { stack = [], media = [], liveUrl } = details ?? {};
+const { stack = [], media = [], liveUrl, fullWidthMedia } = details ?? {};
 const [lead, ...gallery] = media;
 ---
 
@@ -43,6 +43,6 @@ const [lead, ...gallery] = media;
 				<slot />
 			</div>
 		)}
-		{gallery.length > 0 && <ProjectMedia media={gallery} label="More screenshots and demos" />}
+		{gallery.length > 0 && <ProjectMedia media={gallery} label="More screenshots and demos" fullWidth={fullWidthMedia} />}
 	</article>
 </BaseLayout>

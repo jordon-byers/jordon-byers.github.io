@@ -577,6 +577,10 @@ h3 {
 	border-top: 1px solid var(--ink);
 }
 
+.project-media.full-width {
+	grid-template-columns: 1fr;
+}
+
 .project-media figure {
 	margin: 0;
 }
