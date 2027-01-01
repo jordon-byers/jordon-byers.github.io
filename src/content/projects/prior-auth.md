@@ -100,7 +100,9 @@ The standard fix is a transactional outbox: save the message in the same transac
 
 ### Identities instead of passwords, where possible
 
-The API signs in to Azure SQL with a managed identity, and GitHub Actions deploys the backend with short-lived OIDC tokens, so neither relies on a stored password. The tradeoff was a slower first connection, which led to the second problem below.
+In an [earlier project](/projects/collaborative-value-exchange/), my app ran its own accounts, so it had to handle everyone's passwords. That can work for a single app. Here, Microsoft Entra ID handles sign-in. My app never sees a password, and the API checks each person's role from their token.
+
+Moving to the cloud taught me that services need identities too. The API signs in to Azure SQL with a managed identity, and GitHub Actions deploys the backend with short-lived OIDC tokens, so neither relies on a stored password. The tradeoff was a slower first connection, which led to the second problem below.
 
 The job isn't finished. A few secrets remain, including the Service Bus connection string and the front-end deployment token.
 
