@@ -1,5 +1,21 @@
 ---
+import adk from '../assets/images/logos/adk.svg';
+import aicore from '../assets/images/logos/aicore.png';
+import baochip from '../assets/images/logos/baochip-logo.svg';
+import claudeCode from '../assets/images/logos/claude-code.svg';
+import medgemma from '../assets/images/logos/medgemma.png';
+import nous from '../assets/images/logos/nous.svg';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// `width` is the displayed size in pixels, chosen so the logos look about the same size.
+const interests = [
+	{ name: 'Claude Code', logo: claudeCode, url: 'https://claude.com/product/claude-code', width: 75 },
+	{ name: 'MedGemma', logo: medgemma, url: 'https://deepmind.google/models/gemma/medgemma/', width: 184 },
+	{ name: 'Agent Development Kit', logo: adk, url: 'https://adk.dev/', width: 53 },
+	{ name: 'Android AICore', logo: aicore, url: 'https://developer.android.com/ai/gemini-nano', width: 60 },
+	{ name: 'Baochip', logo: baochip, url: 'https://www.baochip.com/', width: 60 },
+	{ name: 'Nous Research', logo: nous, url: 'https://nousresearch.com/', width: 50 },
+];
 ---
 
 <BaseLayout
@@ -46,10 +62,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				or explore the <a href="/projects/">project notes</a>.
 			</p>
 		</div>
+		{/* Hidden for now. Remove this comment wrapper to bring the focus areas back.
 		<div class="about-focus">
 			<div><span>01</span><p>Full-stack product development</p></div>
 			<div><span>02</span><p>Healthcare workflows and data</p></div>
 			<div><span>03</span><p>Cloud platforms and AI agents</p></div>
+		</div>
+		*/}
+		<div class="interests">
+			<h2>Currently interested in</h2>
+			<ul>
+				{interests.map(({ name, logo, url, width }) => (
+					<li>
+						<a href={url} title={name} target="_blank" rel="noreferrer">
+							<img src={logo.src} alt={name} width={width} height={Math.round((width * logo.height) / logo.width)} />
+						</a>
+					</li>
+				))}
+			</ul>
 		</div>
 	</section>
 </BaseLayout>

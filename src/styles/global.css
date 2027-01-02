@@ -526,7 +526,7 @@ h3 {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 24px;
-	margin-block: 60px 110px;
+	margin-block: 60px;
 	padding-top: 24px;
 	border-top: 1px solid var(--line);
 }
@@ -545,6 +545,50 @@ h3 {
 .about-focus p {
 	margin: 0;
 	font-weight: 700;
+}
+
+.interests {
+	margin-block: 60px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+}
+
+.interests h2 {
+	margin-bottom: 28px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.interests ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.interests a {
+	display: block;
+	transition: transform 0.2s ease;
+}
+
+.interests a:hover,
+.interests a:focus-visible {
+	transform: translateY(-4px);
+}
+
+.interests img {
+	display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.interests a {
+		transition: none;
+	}
 }
 
 .sr-only {
@@ -717,7 +761,11 @@ h3 {
 	.about-focus {
 		grid-template-columns: 1fr;
 		gap: 16px;
-		margin-block: 42px 75px;
+		margin-block: 42px;
+	}
+
+	.interests ul {
+		justify-content: flex-start;
 	}
 
 	.footer-inner {
