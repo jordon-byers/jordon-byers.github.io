@@ -19,6 +19,8 @@ const projects = defineCollection({
 		z.object({
 			stack: z.array(z.string()).default([]),
 			liveUrl: z.url().optional(),
+			// Show every screenshot at full page width instead of in two columns.
+			fullWidthMedia: z.boolean().default(false),
 			media: z
 				.array(
 					z.union([

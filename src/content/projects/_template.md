@@ -5,6 +5,7 @@ stack: [React, .NET]
 liveUrl: https://example.com
 
 # The first item leads the page, above the write-up. The rest go in a gallery below it.
+# Add `fullWidthMedia: true` to show the gallery at full width instead of in two columns.
 media:
   # Screenshot, stored in src/assets/images/
   - image: ../../assets/images/example.png
