@@ -5,9 +5,9 @@ export const SITE_TITLE = 'Jordon Byers';
 export const SITE_DESCRIPTION =
 	'Jordon Byers is a full-stack software developer building useful software for complex workflows.';
 
-// The blog is hidden for now. To bring it back, set this to true and rename
-// src/pages/_blog to blog and src/pages/_rss.xml.js to rss.xml.js.
-export const SHOW_BLOG: boolean = false;
+// To hide the blog, set this to false and rename
+// src/pages/blog to _blog and src/pages/rss.xml.js to _rss.xml.js.
+export const SHOW_BLOG: boolean = true;
 
 // Each project gets a page at /projects/<slug>/. Add details, screenshots and videos
 // in src/content/projects/<slug>.md (copy _template.md to start).
